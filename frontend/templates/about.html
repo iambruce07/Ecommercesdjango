@@ -1,0 +1,104 @@
+{% extends 'index.html' %}
+{% block content %}
+{% load static %}
+
+ <h1 style="text-align: center;">ABOUT US</h1>
+<section class="about">
+  <div class="about-container">
+
+    <!-- IMAGE -->
+    <div class="about-image">
+      <img src="{% static 'images/ssd.avif' %}" alt="Fashion Model">
+    </div>
+
+    <!-- TEXT -->
+    <div class="about-text">
+      <h2>Redefining Modern Fashion</h2>
+      
+         <p>
+At VELORA, fashion is not simply about what you wear — it is about how you express who you are without saying a word. 
+Rooted in the philosophy of timeless elegance and modern minimalism, VELORA creates pieces that move effortlessly between seasons, trends, and moments.
+
+Every collection is thoughtfully designed to balance sophistication with comfort, combining clean silhouettes, refined textures, and carefully selected fabrics. 
+
+
+
+      </p>
+      <a href="{% url 'category' %}" class="about-btn">Explore Collection</a>
+    </div>
+
+  </div>
+</section>
+
+<style>
+/* SECTION */
+.about {
+  padding: 80px 60px;
+  background: #f8f7f5;
+}
+
+/* LAYOUT */
+.about-container {
+  display: flex;
+  align-items: center;
+  gap: 50px;
+  flex-wrap: wrap;
+}
+
+/* IMAGE */
+.about-image {
+  flex: 1;
+  overflow: hidden;
+}
+
+.about-image img {
+  width: 100%;
+  border-radius: 4px;
+  transition: 0.4s;
+}
+
+.about-image:hover img {
+  transform: scale(1.05);
+}
+
+/* TEXT */
+.about-text {
+  flex: 1;
+}
+
+.about-text h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 36px;
+  margin-bottom: 20px;
+  color: #1a1a1a;
+}
+
+.about-text p {
+  font-size: 15px;
+  color: #555;
+  line-height: 1.7;
+  margin-bottom: 25px;
+}
+
+/* BUTTON */
+.about-btn {
+  text-decoration: none;
+  padding: 12px 28px;
+  border: 1px solid #b89b72;
+  color: #b89b72;
+  transition: 0.3s;
+}
+
+.about-btn:hover {
+  background: #b89b72;
+  color: #fff;
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+  .about-container {
+    flex-direction: column;
+  }
+}
+</style>
+{% endblock %}

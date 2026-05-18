@@ -1,0 +1,154 @@
+{% extends 'index.html' %}
+{% load static %}
+{% block content %}
+
+<section class="category">
+
+  <!-- HERO -->
+  <div class="category-hero">
+    <h1>Collections</h1>
+  </div>
+
+  <!-- FILTER BAR -->
+  <!-- <div class="category-filter">
+    <a href="#">All</a>
+    <a href="#">Men</a>
+    <a href="#">Women</a>
+    <a href="#">New Arrivals</a>
+  </div> -->
+  <br><br>
+
+  <!-- PRODUCTS GRID -->
+  <div class="product-grid">
+
+    {% for i in data %}
+    <!-- PRODUCT CARD -->
+    <div class="product-card">
+      <div class="product-image">
+        <img src="{{ i.pro_cat_image.url }}" alt="{{ i.pro_name }}">
+      </div>
+      <div class="product-info">
+        <h3>{{ i.pro_name }}</h3>
+        <p>{{ i.pro_description }}</p>
+        <a href="{% url 'product' i.id %}" class="btn btn-success">Click Here</a>
+
+      </div>
+    </div>
+    {% endfor %}
+
+  </div>
+
+</section>
+
+<style>
+
+/* SECTION */
+.category {
+  font-family: 'Poppins', sans-serif;
+}
+
+/* HERO */
+.category-hero {
+  height: 40vh;
+  background: url("{% static 'images/ssd.avif' %}") center/cover no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 32px;
+  letter-spacing: 2px;
+  position: relative;
+}
+
+.category-hero::before {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.4);
+}
+
+.category-hero h1 {
+  position: relative;
+  z-index: 1;
+}
+
+/* FILTER */
+.category-filter {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  padding: 30px 0;
+}
+
+.category-filter a {
+  text-decoration: none;
+  color: #555;
+  font-size: 14px;
+  transition: 0.3s;
+}
+
+.category-filter a:hover {
+  color: #b89b72;
+}
+
+/* GRID */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 40px;
+  padding: 0 60px 80px;
+}
+
+/* CARD */
+.product-card {
+  cursor: pointer;
+}
+
+/* IMAGE */
+.product-image {
+  overflow: hidden;
+}
+
+.product-image img {
+  width: 100%;
+  transition: 0.4s;
+}
+
+.product-card:hover img {
+  transform: scale(1.05);
+}
+
+/* INFO */
+.product-info {
+  margin-top: 15px;
+}
+
+.product-info h3 {
+  font-size: 16px;
+  margin-bottom: 5px;
+  font-weight: 500;
+}
+
+.product-info p {
+  color: #888;
+  font-size: 14px;
+}
+
+/* MOBILE */
+@media (max-width: 992px) {
+  .product-grid {
+    grid-template-columns: repeat(2, 1fr);
+    padding: 0 20px 60px;
+  }
+}
+
+@media (max-width: 500px) {
+  .product-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+</style>
+
+{% endblock %}

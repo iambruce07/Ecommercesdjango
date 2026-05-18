@@ -1,0 +1,206 @@
+{% extends 'index.html' %}
+{% load static %}
+{% block content %}
+
+<section class="contact">
+
+  <!-- HERO -->
+  <div class="contact-hero">
+    <h1>Contact VELORA</h1>
+    <p>We would love to hear from you</p>
+  </div>
+
+  <!-- CONTACT CONTENT -->
+  <div class="contact-container">
+
+    <!-- LEFT INFO -->
+    <div class="contact-info">
+      <h2>Get in Touch</h2>
+      <p>For inquiries, collaborations, or support, feel free to reach out. Our team will respond with care and attention.</p>
+
+      <div class="info-item">
+        <strong>Email</strong>
+        <span>support@velora.com</span>
+      </div>
+
+      <div class="info-item">
+        <strong>Phone</strong>
+        <span>+91 98765 43210</span>
+      </div>
+
+      <div class="info-item">
+        <strong>Location</strong>
+        <span>Kerala, India</span>
+      </div>
+    </div>
+
+    <!-- RIGHT FORM -->
+    <div class="contact-form">
+      <form method="POST">
+        {% csrf_token %}
+
+        <div class="form-group">
+          <input type="text" name="name" required>
+          <label>Your Name</label>
+        </div>
+
+        <div class="form-group">
+          <input type="email" name="email" required>
+          <label>Email Address</label>
+        </div>
+
+        <div class="form-group">
+          <textarea name="message" rows="5" required></textarea>
+          <label>Your Message</label>
+        </div>
+
+        <button type="submit">Send Message</button>
+
+      </form>
+    </div>
+
+  </div>
+</section>
+
+<style>
+
+/* SECTION */
+.contact {
+  font-family: 'Poppins', sans-serif;
+  color: #1a1a1a;
+}
+
+/* HERO */
+.contact-hero {
+  height: 40vh;
+  background-image: url("{% static 'images/ssd.avif' %}");
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: #fff;
+  position: relative;
+}
+
+.contact-hero::before {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.5);
+}
+
+.contact-hero h1,
+.contact-hero p {
+  position: relative;
+  z-index: 1;
+}
+
+/* CONTAINER */
+.contact-container {
+  display: flex;
+  gap: 60px;
+  padding: 80px 60px;
+  flex-wrap: wrap;
+}
+
+/* INFO */
+.contact-info {
+  flex: 1;
+}
+
+.contact-info h2 {
+  font-size: 32px;
+  margin-bottom: 20px;
+  font-family: 'Playfair Display', serif;
+}
+
+.contact-info p {
+  color: #555;
+  margin-bottom: 30px;
+  line-height: 1.6;
+}
+
+.info-item {
+  margin-bottom: 20px;
+}
+
+.info-item strong {
+  display: block;
+  margin-bottom: 5px;
+  color: #b89b72;
+}
+
+/* FORM */
+.contact-form {
+  flex: 1;
+}
+
+.form-group {
+  position: relative;
+  margin-bottom: 25px;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  border: none;
+  border-bottom: 1px solid #ccc;
+  padding: 10px 0;
+  background: transparent;
+  outline: none;
+  font-size: 14px;
+}
+
+.form-group label {
+  position: absolute;
+  top: 10px;
+  left: 0;
+  font-size: 14px;
+  color: #888;
+  transition: 0.3s;
+  pointer-events: none;
+}
+
+/* FLOAT LABEL EFFECT */
+.form-group input:focus + label,
+.form-group input:valid + label,
+.form-group textarea:focus + label,
+.form-group textarea:valid + label {
+  top: -12px;
+  font-size: 12px;
+  color: #b89b72;
+}
+
+/* BUTTON */
+.contact-form button {
+  padding: 12px 30px;
+  border: 1px solid #b89b72;
+  background: transparent;
+  color: #b89b72;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.contact-form button:hover {
+  background: #b89b72;
+  color: #fff;
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+  .contact-container {
+    flex-direction: column;
+    padding: 50px 20px;
+  }
+
+  .contact-hero {
+    height: 30vh;
+  }
+}
+
+</style>
+
+{% endblock %}
